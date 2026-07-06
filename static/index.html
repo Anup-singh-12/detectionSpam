@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Aegis Spam Shield - An intelligent multi-channel spam detection dashboard using advanced heuristics, Naive Bayes learning, native OCR, and URL redirection analysis.">
+    <title>Aegis Spam Shield | Intelligent Spam Detection System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Identity Services Client -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+    <div class="background-gradients">
+        <div class="blob blob-blue"></div>
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-cyan"></div>
+    </div>
+
+    <!-- Public Navigation Header -->
+    <header class="public-nav" id="public-nav">
+        <div class="nav-brand">
+            <i class="fa-solid fa-shield-halved brand-logo"></i>
+            <span>AEGIS CORE</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#/" class="nav-link">Home</a>
+            <a href="#/features" class="nav-link">Features</a>
+            <a href="#/how-it-works" class="nav-link">How it Works</a>
+            <a href="#/about" class="nav-link">About</a>
+            <a href="#/contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="#/login" class="btn-nav-login">Sign In</a>
+            <a href="#/signup" class="btn-nav-signup">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Splash Screen Loader -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1 class="splash-title">AEGIS SPAM SHIELD</h1>
+            <p class="splash-subtitle">INTELLIGENT THREAT ANALYSIS CORE</p>
+            <div class="splash-loader-container">
+                <div class="splash-loader-bar" id="splash-progress"></div>
+            </div>
+            <div class="splash-status" id="splash-status">Initializing security protocols...</div>
+        </div>
+    </div>
+
+    <!-- 1. LANDING PAGE -->
+    <div id="landing-page" class="landing-page-container hidden">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-indicator"></span>
+                    <span>Version 2.0 Security Core Active</span>
+                </div>
+                <h1 class="hero-title">Intelligent Multi-Vector<br><span class="text-glow-purple">Spam Detection
+                        Core</span></h1>
+                <p class="hero-desc">Protecting communication channels with high-fidelity heuristics, Naive Bayes AI,
+                    native OCR image processing, and URL redirect hops analysis.</p>
+                <div class="hero-actions">
+                    <a href="#/signup" class="btn-primary hero-cta-btn">Initialize Security Access <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#/login" class="btn-secondary hero-login-btn">Operator Login</a>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="glowing-shield-container">
+                    <i class="fa-solid fa-shield-halved main-shield"></i>
+                    <div class="glow-ring ring-1"></div>
+                    <div class="glow-ring ring-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features-section" class="landing-section">
+            <h2 class="section-title">Security Features Core</h2>
+            <p class="section-subtitle">Adaptive multi-dimensional analysis engines to detect sophisticated threats</p>
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feat-icon text-purple"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h3>Multi-Channel Core</h3>
+                    <p>Optimized classification classifiers for Email SMTP, SMS, and Social Media vectors with specific
+                        heuristic weights.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feat-icon text-blue"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Naive Bayes Retraining</h3>
+                    <p>Interactive model expansion. Retrain vocabularies on-the-fly to adapt to brand new campaign
+                        strings instantly.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feat-icon text-green"><i class="fa-solid fa-eye"></i></div>
+                    <h3>Native OCR Engine</h3>
+                    <p>Extracts obfuscated spam text from attachment images using high-fidelity optical character
+                        recognition.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feat-icon text-red"><i class="fa-solid fa-diagram-next"></i></div>
+                    <h3>Redirection Hops Tracker</h3>
+                    <p>Unrolls shortlinks and recursive URL chains to inspect destination landing domains, trademarks,
+                        and TLD flags.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works-section" class="landing-section">
+            <h2 class="section-title">Operational Workflow</h2>
+            <p class="section-subtitle">How Aegis Spam Shield processes and mitigates dangerous payloads</p>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-body">
+                        <h3>Input Aggregation</h3>
+                        <p>Raw messaging bodies, SMTP headers, URLs, and image screenshots are fed into the Unified
+                            Threat interface.</p>
+                    </div>
+                </div>
+                <div class="timeline-step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-body">
+                        <h3>Parallel Vector Scans</h3>
+                        <p>Text keywords, URL registration parameters, OCR text extraction, and metadata are evaluated
+                            in parallel.</p>
+                    </div>
+                </div>
+                <div class="timeline-step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-body">
+                        <h3>Bayesian Analysis</h3>
+                        <p>Naive Bayes probability checks calculate textual risk levels against trained corpora
+                            vocabulary matrices.</p>
+                    </div>
+                </div>
+                <div class="timeline-step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-body">
+                        <h3>Threat Verdict</h3>
+                        <p>A combined score matrix categorizes the input, logging tripped security triggers and warning
+                            vectors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about-section" class="landing-section">
+            <div class="about-card glass-panel">
+                <div class="about-details">
+                    <h2 class="section-title text-left">About Aegis Spam Shield</h2>
+                    <p class="about-text">Aegis Spam Shield is a modern cyber-defense dashboard designed to analyze and
+                        flag messaging threats. Developed as an adaptive heuristics workbench, it combines deterministic
+                        rules with machine learning classification models to inspect headers, links, images, and text
+                        content in real-time.</p>
+                    <div class="about-stats-row">
+                        <div class="about-stat">
+                            <span class="stat-num">4</span>
+                            <span class="stat-lbl">Analyzers</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-num">99.2%</span>
+                            <span class="stat-lbl">Accuracy</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-num">&lt; 300ms</span>
+                            <span class="stat-lbl">Response Time</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-decor">
+                    <i class="fa-solid fa-circle-nodes bg-nodes-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="landing-section">
+            <h2 class="section-title">Secure Support & Feedback</h2>
+            <p class="section-subtitle">Connect with Aegis Security operators for assistance or reports</p>
+            <div class="contact-card glass-panel">
+                <form id="landing-contact-form" class="contact-form">
+                    <div class="contact-form-grid">
+                        <div class="input-group">
+                            <label for="contact-name">Operator Name</label>
+                            <input type="text" id="contact-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact-email">Secure Email</label>
+                            <input type="email" id="contact-email" placeholder="operator@secure.ai" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="contact-subject">Request Classification</label>
+                        <select id="contact-subject">
+                            <option value="access">Access Request / Keys</option>
+                            <option value="report">Threat Report Submission</option>
+                            <option value="feedback">Heuristics Feedback</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="contact-message">Security Payload Description</label>
+                        <textarea id="contact-message" placeholder="Provide request details..." rows="4"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full" id="btn-submit-contact">
+                        <span>Send Transmission</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <p>&copy; 2026 Aegis Core Security. All rights reserved. Servicing Secure Operators Globally.</p>
+        </footer>
+    </div>
+
+    <!-- 2. LOGIN PAGE -->
+    <div id="login-page" class="login-container hidden">
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <div class="login-logo-shield">
+                    <i class="fa-solid fa-shield-halved animate-pulse"></i>
+                </div>
+                <h2>AEGIS SECURE GATEWAY</h2>
+                <p class="subtitle">Multimodal Spam Detection Core</p>
+            </div>
+
+            <div class="login-body">
+                <h3 class="auth-welcome">Welcome Back</h3>
+
+                <!-- Inline Error Alert Callout -->
+                <div id="login-auth-alert" class="auth-alert hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="login-auth-alert-message">Invalid operator credentials.</span>
+                </div>
+
+                <!-- Google Sign-In Area (hidden when no Client ID) -->
+                <div id="login-google-section" class="auth-section hidden">
+                    <button type="button" class="btn-google-login" id="btn-google-login-signin">
+                        <i class="fa-brands fa-google text-blue"></i> Continue with Google
+                    </button>
+                </div>
+
+                <div id="login-google-divider" class="auth-divider hidden">
+                    <span>OR USE EMAIL</span>
+                </div>
+
+                <!-- Custom credentials login form -->
+                <form id="credentials-login-form" class="credentials-form">
+                    <div class="input-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" id="login-password" placeholder="Your password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full" id="btn-submit-login">
+                        <span><i class="fa-solid fa-lock-open"></i> Sign In</span>
+                    </button>
+                </form>
+
+                <!-- Quick Demo Access -->
+                <div style="text-align:center; margin-top: 10px;">
+                    <button type="button" id="btn-demo-login" style="background:none; border:none; color: var(--accent-color); font-size: 12px; cursor: pointer; text-decoration: underline;">
+                        <i class="fa-solid fa-bolt"></i> Try Demo Account
+                    </button>
+                </div>
+
+                <div class="auth-footer-text">
+                    New here? <a href="#/signup" class="auth-link">Create an account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SIGN-UP PAGE -->
+    <div id="signup-page" class="login-container hidden">
+        <div class="login-card glass-panel" style="max-width: 400px;">
+            <div class="login-header">
+                <div class="login-logo-shield">
+                    <i class="fa-solid fa-shield-halved animate-pulse"></i>
+                </div>
+                <h2>INITIALIZE SECURITY ACCESS</h2>
+                <p class="subtitle">Join Aegis Security Operator Fleet</p>
+            </div>
+
+            <div class="login-body">
+                <h3 class="auth-welcome">Create Your Account</h3>
+
+                <!-- Inline Error Alert Callout -->
+                <div id="signup-auth-alert" class="auth-alert hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="signup-auth-alert-message">Registration validation failed.</span>
+                </div>
+
+                <!-- Google Sign-Up Area (hidden when no Client ID) -->
+                <div id="signup-google-section" class="auth-section hidden">
+                    <button type="button" class="btn-google-login" id="btn-google-login-signup">
+                        <i class="fa-brands fa-google text-blue"></i> Continue with Google
+                    </button>
+                </div>
+
+                <div id="signup-google-divider" class="auth-divider hidden">
+                    <span>OR CREATE PROFILE DETAILS</span>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="credentials-signup-form" class="credentials-form">
+                    <div class="input-group">
+                        <label for="signup-name">Full Name <span class="text-red">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input type="text" id="signup-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-email">Operator Email Address <span class="text-red">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="newoperator@aegisshield.ai" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="signup-password-group">
+                        <label for="signup-password">Choose Passkey <span class="text-red">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Min 6 characters" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full" id="btn-submit-signup" style="margin-top: 15px;">
+                        <span><i class="fa-solid fa-user-plus"></i> Initialize Operator</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer-text">
+                    Already have an account? <a href="#/login" class="auth-link">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-shield">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h1>AEGIS SPAM SHIELD</h1>
+                    <p class="subtitle">Multi-Channel AI & Heuristics Security Core</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="system-status">
+                    <span class="status-indicator active"></span>
+                    <span class="status-text">System Active: <strong id="ocr-engine-name">Loading OCR...</strong></span>
+                </div>
+
+                <div id="user-profile-widget" class="user-profile-widget hidden">
+                    <div class="profile-avatar-container">
+                        <img id="user-avatar" src="" alt="Avatar" class="profile-avatar hidden">
+                        <div id="user-avatar-fallback" class="profile-avatar-fallback">OP</div>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Operator</span>
+                        <span class="user-email" id="user-email">operator@aegis.ai</span>
+                    </div>
+                    <button type="button" class="btn-signout" id="btn-signout" title="Sign Out">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+
+            <!-- LEFT: Core Stats and Inputs -->
+            <div class="dashboard-main">
+
+                <!-- Metrics Counter Cards -->
+                <div class="metrics-row">
+                    <div class="metric-card card-glow-blue" id="metric-scanned">
+                        <div class="metric-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Total Analyzed</span>
+                            <span class="metric-val" id="val-scanned">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card card-glow-red" id="metric-spam">
+                        <div class="metric-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Spam Flagged</span>
+                            <span class="metric-val text-red" id="val-spam">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card card-glow-green" id="metric-ham">
+                        <div class="metric-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Clean Messages</span>
+                            <span class="metric-val text-green" id="val-ham">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card card-glow-purple" id="metric-accuracy">
+                        <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Spam Ratio</span>
+                            <span class="metric-val" id="val-ratio">0.0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Workspace Card -->
+                <div class="workspace-card glass-panel">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-laptop-code"></i> Analysis Workbench</h2>
+                        <!-- Channel Tab Selectors -->
+                        <div class="channel-tabs" role="tablist">
+                            <button class="tab-btn active" id="tab-email" data-channel="email" role="tab"
+                                aria-selected="true">
+                                <i class="fa-solid fa-envelope"></i> Email
+                            </button>
+                            <button class="tab-btn" id="tab-sms" data-channel="sms" role="tab" aria-selected="false">
+                                <i class="fa-solid fa-comment-sms"></i> SMS / Messaging
+                            </button>
+                            <button class="tab-btn" id="tab-social" data-channel="social" role="tab"
+                                aria-selected="false">
+                                <i class="fa-solid fa-share-nodes"></i> Social Media
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="scan-form" class="scan-form-container">
+                        <!-- Left pane: Input media -->
+                        <div class="input-panes-grid">
+
+                            <!-- Primary Content Inputs -->
+                            <div class="primary-inputs">
+                                <div class="input-group">
+                                    <label for="text-input">
+                                        <span>Message / Post Text Content</span>
+                                        <button type="button" class="btn-text-action" id="btn-load-sample">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i> Load Spam Sample
+                                        </button>
+                                    </label>
+                                    <textarea id="text-input"
+                                        placeholder="Paste your message, post, or raw email body here..."
+                                        rows="6"></textarea>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="url-input">Target URL (Optional)</label>
+                                    <div class="url-input-wrapper">
+                                        <i class="fa-solid fa-link"></i>
+                                        <input type="text" id="url-input"
+                                            placeholder="e.g. http://paypal-verify-account.xyz/login">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label>Attachment Image Analysis (Optional OCR)</label>
+                                    <div class="drag-drop-zone" id="image-dropzone">
+                                        <input type="file" id="image-input" accept="image/*" class="file-hidden-input">
+                                        <div class="dropzone-prompt">
+                                            <i class="fa-solid fa-image"></i>
+                                            <p>Drag & drop message screenshot or click to browse</p>
+                                            <span class="file-limits">Supports JPG, PNG, WEBP (Max 5MB)</span>
+                                        </div>
+                                        <div class="preview-container hidden" id="image-preview-container">
+                                            <img id="image-preview" src="#" alt="Upload preview">
+                                            <button type="button" class="btn-remove-image" id="btn-remove-img">
+                                                <i class="fa-solid fa-circle-xmark"></i> Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Pane: Context Metadata Inputs (changes depending on tab) -->
+                            <div class="metadata-pane">
+                                <h3><i class="fa-solid fa-server"></i> Channel Metadata Check</h3>
+                                <p class="section-desc">Provide transmission parameters to detect routing and sender
+                                    authenticity anomalies.</p>
+
+                                <!-- EMAIL METADATA CONTROLS -->
+                                <div id="meta-controls-email" class="meta-section active">
+                                    <div class="input-group">
+                                        <div class="meta-header-actions">
+                                            <label for="email-headers-input">SMTP Email Headers</label>
+                                            <button type="button" class="btn-mini" id="btn-fill-headers">
+                                                <i class="fa-solid fa-code"></i> Load Headers Demo
+                                            </button>
+                                        </div>
+                                        <textarea id="email-headers-input"
+                                            placeholder="Received-SPF: fail...&#10;From: 'Amazon Help' <spammer@gmail.com>...&#10;Authentication-Results: dmarc=fail..."
+                                            rows="12" class="code-font"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- SMS METADATA CONTROLS -->
+                                <div id="meta-controls-sms" class="meta-section">
+                                    <div class="meta-input-grid">
+                                        <div class="input-group check-row">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="sms-sender-verified">
+                                                <span class="checkmark"></span>
+                                                Sender Verified Business
+                                            </label>
+                                        </div>
+                                        <div class="input-group check-row">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="sms-known-contact">
+                                                <span class="checkmark"></span>
+                                                In Address Book
+                                            </label>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="sms-frequency">Sending Frequency (per min)</label>
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="sms-frequency" min="1" max="30" value="1">
+                                                <span class="slider-value" id="val-sms-frequency">1 msg</span>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="sms-history">Previous Exchanges</label>
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="sms-history" min="0" max="100" value="0">
+                                                <span class="slider-value" id="val-sms-history">0 messages</span>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="sms-hour">Send Hour (24h)</label>
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="sms-hour" min="0" max="23" value="12">
+                                                <span class="slider-value" id="val-sms-hour">12:00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SOCIAL METADATA CONTROLS -->
+                                <div id="meta-controls-social" class="meta-section">
+                                    <div class="meta-input-grid">
+                                        <div class="input-group">
+                                            <label for="social-age">Account Age (Days)</label>
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="social-age" min="1" max="1000" value="365">
+                                                <span class="slider-value" id="val-social-age">365 days</span>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="social-followers">Followers Count</label>
+                                            <input type="number" id="social-followers" value="150" min="0"
+                                                class="num-input">
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="social-following">Following Count</label>
+                                            <input type="number" id="social-following" value="230" min="0"
+                                                class="num-input">
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="social-engagement">Engagement/Views Ratio</label>
+                                            <div class="slider-wrapper">
+                                                <input type="range" id="social-engagement" min="0" max="10" value="5"
+                                                    step="0.1">
+                                                <span class="slider-value" id="val-social-engagement">5.0%</span>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="social-duplicates">Duplicates Last Hour</label>
+                                            <input type="number" id="social-duplicates" value="0" min="0"
+                                                class="num-input">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Form Submit -->
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="btn-clear-all">
+                                <i class="fa-solid fa-rotate-right"></i> Reset Fields
+                            </button>
+                            <button type="submit" class="btn-primary" id="btn-submit-scan">
+                                <span class="btn-content">
+                                    <i class="fa-solid fa-circle-nodes"></i> Analyze Security Score
+                                </span>
+                                <span class="spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i>
+                                    Processing...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+
+
+            </div>
+
+            <!-- RIGHT: Stream Simulator and Results -->
+            <div class="dashboard-sidebar">
+
+                <!-- Scan Results Panel -->
+                <div class="results-card glass-panel" id="results-container">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-square-poll-vertical"></i> Threat Assessment</h2>
+                        <span class="badge hidden" id="result-status-badge">HAM</span>
+                    </div>
+                    <div class="results-body">
+                        <!-- Initial Placeholder -->
+                        <div class="placeholder-state" id="results-placeholder">
+                            <div class="pulse-shield">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <p>Configure threat parameters and initiate analysis to inspect classifications, triggers,
+                                and explanations.</p>
+                        </div>
+
+                        <!-- Score Gauge Panel -->
+                        <div class="results-content hidden" id="results-content-area">
+                            <div class="score-gauge-section">
+                                <div class="score-ring-container">
+                                    <svg class="score-ring" viewBox="0 0 160 160" width="160" height="160">
+                                        <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+                                        <circle class="ring-progress" id="score-ring-bar" cx="80" cy="80" r="70"
+                                            stroke-dasharray="440" stroke-dashoffset="440"></circle>
+                                    </svg>
+                                    <div class="ring-value-box">
+                                        <span class="pct-val" id="score-text">0%</span>
+                                        <span class="score-caption">Spam Score</span>
+                                    </div>
+                                </div>
+                                <div class="score-details">
+                                    <h3 class="assessment-verdict" id="result-verdict">LOW RISK HAM</h3>
+                                    <p class="assessment-explanation" id="result-explanation">The content looks clean
+                                        and does not match threat databases.</p>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <!-- Active Triggers -->
+                            <div class="results-section">
+                                <h4><i class="fa-solid fa-triangle-exclamation"></i> Security Triggers Tripped</h4>
+                                <ul class="triggers-list" id="triggers-list-element">
+                                    <!-- Dynamic elements go here -->
+                                </ul>
+                            </div>
+
+                            <hr class="divider">
+
+                            <!-- Detailed Channel Scores -->
+                            <div class="results-section">
+                                <h4><i class="fa-solid fa-sliders"></i> Vector Score Breakdown</h4>
+                                <div class="breakdown-list">
+                                    <div class="breakdown-item">
+                                        <span>Text Statistics & Bayes:</span>
+                                        <div class="bar-progress-container">
+                                            <div class="bar-progress" id="progress-text-score" style="width: 0%"></div>
+                                            <span class="bar-val" id="val-text-score">0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span>URL / Domain Risk:</span>
+                                        <div class="bar-progress-container">
+                                            <div class="bar-progress" id="progress-url-score" style="width: 0%"></div>
+                                            <span class="bar-val" id="val-url-score">N/A</span>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span>Image OCR & Structure:</span>
+                                        <div class="bar-progress-container">
+                                            <div class="bar-progress" id="progress-image-score" style="width: 0%"></div>
+                                            <span class="bar-val" id="val-image-score">N/A</span>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span>Authentication/Metadata:</span>
+                                        <div class="bar-progress-container">
+                                            <div class="bar-progress" id="progress-meta-score" style="width: 0%"></div>
+                                            <span class="bar-val" id="val-meta-score">N/A</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extracted OCR Text Section (if available) -->
+                            <div class="results-section hidden" id="ocr-results-section">
+                                <hr class="divider">
+                                <h4><i class="fa-solid fa-file-invoice"></i> Extracted OCR Text</h4>
+                                <div class="ocr-text-box code-font" id="val-ocr-text">
+                                    No text detected.
+                                </div>
+                            </div>
+
+                            <!-- URL Redirect Chain Section (if available) -->
+                            <div class="results-section hidden" id="redirect-results-section">
+                                <hr class="divider">
+                                <h4><i class="fa-solid fa-diagram-next"></i> Hops Redirect Chain</h4>
+                                <div class="redirect-chain-timeline" id="val-redirect-chain">
+                                    <!-- Dynamic timeline list -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Stream Simulator -->
+                <div class="stream-card glass-panel">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-rss animate-ping"></i> Live Stream Simulator</h2>
+                        <div class="simulator-controls">
+                            <button type="button" class="btn-circle-mini" id="btn-stream-play"
+                                title="Toggle Auto Stream">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <button type="button" class="btn-mini" id="btn-stream-single">
+                                <i class="fa-solid fa-plus"></i> Inject
+                            </button>
+                        </div>
+                    </div>
+                    <div class="stream-body">
+                        <div class="stream-bins">
+                            <div class="stream-bin bin-ham">
+                                <span class="bin-label"><i class="fa-solid fa-inbox"></i> Clean Inbox</span>
+                                <div class="bin-count" id="bin-ham-count">0</div>
+                            </div>
+                            <div class="stream-bin bin-spam">
+                                <span class="bin-label"><i class="fa-solid fa-trash-can"></i> Spam Junk</span>
+                                <div class="bin-count text-red" id="bin-spam-count">0</div>
+                            </div>
+                        </div>
+                        <p class="stream-info">Observe incoming simulated communications get routed automatically by the
+                            classifier core.</p>
+                        <div class="stream-feed" id="stream-feed-list">
+                            <!-- Dynamic feeding items -->
+                            <div class="feed-empty-prompt" id="feed-empty">No active stream. Click Play or Inject above
+                                to start.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Learning Center -->
+                <div class="learning-card glass-panel">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-graduation-cap"></i> Interactive Model Training</h2>
+                    </div>
+                    <div class="learning-body">
+                        <p class="section-desc">Submit text to dynamically expand the Naive Bayes vocabulary and retrain
+                            the classifier in real-time.</p>
+                        <form id="train-form">
+                            <div class="input-group">
+                                <label for="train-text">Training Sentence</label>
+                                <textarea id="train-text"
+                                    placeholder="e.g. Please click the link to claim your cash reward..." rows="3"
+                                    required></textarea>
+                            </div>
+                            <div class="train-controls">
+                                <div class="input-group">
+                                    <label for="train-channel">Channel</label>
+                                    <select id="train-channel">
+                                        <option value="email">Email</option>
+                                        <option value="sms">SMS / Message</option>
+                                        <option value="social">Social Media</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="train-label">Label</label>
+                                    <select id="train-label">
+                                        <option value="spam">Spam (Malicious)</option>
+                                        <option value="ham">Ham (Safe/Clean)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary w-full" id="btn-submit-train">
+                                <span class="train-btn-content"><i class="fa-solid fa-brain"></i> Train Classifier
+                                    Core</span>
+                                <span class="train-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i>
+                                    Training...</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="app-toast">
+        <i class="fa-solid fa-circle-info toast-icon" id="toast-icon"></i>
+        <span class="toast-message" id="toast-msg">Database loaded successfully!</span>
+    </div>
+
+    <!-- Script assets -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
